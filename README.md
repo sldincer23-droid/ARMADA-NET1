@@ -1,2 +1,3 @@
 # ARMADA-NET1
-.github/workflows/build-apk-zip.yml
+
+Basit bir Android uygulaması ve GitHub Actions APK derleme akışı.
