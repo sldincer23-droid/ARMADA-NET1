@@ -11,10 +11,9 @@ jobs:
 
     steps:
       - name: Depoyu indir
-        uses: actions/checkout@v4
-        with:
-          ref: main
-          fetch-depth: 0
+        run: |
+          curl -fsSL https://github.com/sldincer23-droid/ARMADA-NET1/archive/refs/heads/main.tar.gz -o repo.tar.gz
+          tar -xzf repo.tar.gz --strip-components=1
 
       - name: Java kur
         uses: actions/setup-java@v4
