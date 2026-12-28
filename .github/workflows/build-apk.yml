@@ -27,11 +27,11 @@ jobs:
         with:
           packages: platform-tools platforms;android-36 build-tools;36.0.0
 
-      - name: Gradle izinlerini ver
-        run: chmod +x ./gradlew
-
       - name: Debug APK derle
-        run: ./gradlew assembleDebug
+        run: |
+          curl -fsSL https://services.gradle.org/distributions/gradle-8.9-bin.zip -o /tmp/gradle.zip
+          unzip -q /tmp/gradle.zip -d /tmp
+          /tmp/gradle-8.9/bin/gradle assembleDebug
 
       - name: APK dosyasını yayınla
         uses: actions/upload-artifact@v4
